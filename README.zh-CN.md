@@ -8,6 +8,10 @@
 
 这个 Skill 帮你查看分工、核对进度、建议下一步。**第一次试用只需提问，不用给会话编号，也不用先建任务表。**
 
+[查看六图案例：订单导出复测](docs/order-export-case.md) · 模拟示例，图内为中文，附英文摘要。
+
+<a href="docs/order-export-case.md"><img src="docs/images/order-export/01-export-gap.png" width="144" alt="模拟报告：应导出 100 单，实际 98 单"></a>
+
 ## 第一次怎么用？
 
 ### 1. 装到你想管理的项目

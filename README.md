@@ -8,6 +8,10 @@ One Codex chat is writing code, another is running tests, and a third is investi
 
 The Skill helps you check progress and plan the next round of work. **You can start with your existing chats. No numbering or task board required.**
 
+[Six-panel order export walkthrough](docs/order-export-case.md) · Simulated example with Chinese illustrations and an English summary.
+
+<a href="docs/order-export-case.md"><img src="docs/images/order-export/01-export-gap.png" width="144" alt="Simulated report: 98 of 100 orders exported (Chinese illustration)"></a>
+
 ## Try it in your project
 
 ### 1. Install the Skill

@@ -1,30 +1,71 @@
 # Codex Project Manager
 
-[English](README.md)
+[English](README.md) · [安装与升级](INSTALL.zh-CN.md) · [下载 Skill](https://github.com/themoonstone/codex-project-manager/releases/download/v0.1.0-rc.1/project-sessions-v0.1.0-rc.1-apache.zip)
 
-`project-sessions` 是一个 Codex Skill，用于复盘和协调跨会话、跨仓库的长期软件与研究项目。一个仓库更新后，哪些测试结果仍然有效？还有什么阻碍交付？该由谁补验？
+同一个项目开了好几个 Codex 会话，一个写代码，一个跑测试，还有一个在排查问题。想知道现在做到哪了？装好 `project-sessions` 后，在项目里新开一个会话，直接问：
 
-参见[安装指南](INSTALL.zh-CN.md)、[变更记录](CHANGELOG.md)和[贡献说明](CONTRIBUTING.md)。
+> 帮我看看这个项目有哪些会话，各自在做什么？哪些还需要我跟进？
 
-- 盘点项目会话，标明历史覆盖缺口。
-- 按目标版本和环境核对交付证据，并用检查点在新会话接续复盘。
-- 预览会话变更和交接，给出任务配置建议，核对逐项批准后的结果。
+这个 Skill 帮你查看分工、核对进度、建议下一步。**第一次试用只需提问，不用给会话编号，也不用先建任务表。**
 
-默认从只读检查开始。批准真实派发前，请核对消息全文、目标、允许写入的范围和配置。派发可能消耗额度并启动任务，设置可能延续并需要手动恢复。工具、回读和用量计量取决于宿主。
+## 第一次怎么用？
 
-## 在当前仓库试用
+### 1. 装到你想管理的项目
 
-在仓库根目录打开 Codex 会话，明确指定本项目的 [Skill 入口](skills/project-sessions/SKILL.md)。
+1. [下载预发行版 ZIP](https://github.com/themoonstone/codex-project-manager/releases/download/v0.1.0-rc.1/project-sessions-v0.1.0-rc.1-apache.zip) 并解压，打开里面的 `skills` 文件夹。
+2. 在自己的项目根目录创建 `.agents/skills/`。如果已经有这个目录，直接用就行。
+3. 把解压出来的 **整个 `project-sessions` 文件夹** 复制进去。如果已有同名文件夹，先看[升级说明](INSTALL.zh-CN.md)，避免覆盖自己的修改。
 
-> 请按本仓库的 `skills/project-sessions/SKILL.md` 工作，按需读取它引用的文件。只使用 `tests/fixtures/m1.md` 中的合成项目材料，判断能否交付、还缺哪些证据、该由谁补齐，并给出可复制的检查点。实际项目会话、源码和其他样例均不在本次复盘范围内。
+装好后，目录应该是这样：
 
-再开一个会话，仅提供上轮检查点和[第二份快照](tests/fixtures/m2.md)，询问服务升级后哪些结果仍有效。库单测仍有效，联调需复验，目标机安装仍缺证据。
+```text
+你的项目/
+└── .agents/
+    └── skills/
+        └── project-sessions/
+            ├── SKILL.md
+            └── references/
+```
 
-## 预览一轮分工
+### 2. 在 Codex 里打开这个项目，新建一个会话
 
-> 请按本仓库的 Skill 规划下一轮评审。优先复用已有会话，指出写入冲突，列出消息全文、建议推理强度和恢复条件。现在只预览。
+可以沿用当前模型和推理强度。先试试最上面的那句话。正常情况下，你会看到会话数量、各自的分工，以及哪些信息还不能确认。仅凭标题推断的分工，不代表任务已经完成。
 
-在同一会话按编号批准当前预览中的具体操作。模拟记录和检查点不携带执行权限。参见[派发规则](skills/project-sessions/references/actions.md)、[强度建议](skills/project-sessions/references/effort.md)和[合成样例](tests/README.md)。
+如果没有自动触发，或你装过同名 Skill，可以直接指定项目里的文件：
+
+> 请读取 `.agents/skills/project-sessions/SKILL.md`，按里面的说明盘点当前项目的会话。只查看，不做任何修改。
+
+如果当前环境无法列出会话，可以粘贴几段进度摘要，让它只根据这些材料做判断。
+
+## 接下来可以怎么问？
+
+**想知道能不能交付**
+
+> 帮我核对一下项目进度。哪些已经有测试结果，哪些只是说做完了？现在最需要解决什么？
+
+**想知道哪个会话值得提高推理强度**
+
+> 看看每个会话现在用的模型和推理强度。哪些值得调高，什么时候调回来？先给建议，不要改设置。
+
+**想把下一轮工作分下去**
+
+> 根据当前进度安排下一轮工作。列出准备发给谁、具体发什么，先让我看看，不要发送。
+
+确认目标、消息内容、可修改范围和配置后，在同一会话里按预览编号批准，例如“只批准 A01”。派发可能启动任务并消耗额度，部分设置可能需要手动恢复。
+
+**想换个新会话继续**
+
+> 帮我写一段可以粘贴到新会话的交接摘要，包括当前目标、已验证的结果、未解决的问题和下一步。
+
+## 还没有多会话项目？
+
+可以在本仓库根目录打开 Codex，用[示例项目](tests/README.md)做一次只读演练。示例在源代码仓库里，精简安装包不含示例。
+
+> 请按 `skills/project-sessions/SKILL.md` 的说明，只用 `tests/fixtures/m1.md` 判断项目能否交付、还缺什么、谁来补齐。不要读取真实会话。最后给我一段交接摘要。
+
+想试试版本变化后如何复查？在新会话中粘贴交接摘要，让它对照[第二份样例](tests/fixtures/m2.md)检查哪些测试需要重跑。
+
+[变更记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [派发规则](skills/project-sessions/references/actions.md) · [推理强度建议](skills/project-sessions/references/effort.md)
 
 ## 许可证
 
